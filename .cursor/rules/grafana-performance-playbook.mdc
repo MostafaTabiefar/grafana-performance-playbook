@@ -1,0 +1,8 @@
+---
+description: Grafana performance playbook - project rules
+alwaysApply: true
+---
+
+Follow AGENTS.md at the repository root. It is the single source of truth for every AI tool in this repository. Read-only by default: no dashboard, data source or server change without explicit approval, and dashboard changes only through the grafana-dashboard-workflow preview-and-promote flow. Never print the Grafana token.
+
+@AGENTS.md

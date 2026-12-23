@@ -1,0 +1,195 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2beta1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "demo-v2"
+  },
+  "spec": {
+    "title": "Demo v2",
+    "timeSettings": {
+      "from": "now-24h",
+      "to": "now",
+      "autoRefresh": "5s"
+    },
+    "variables": [
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "region",
+          "refresh": "onTimeRangeChanged",
+          "includeAll": true,
+          "multi": true,
+          "datasource": {
+            "type": "mssql",
+            "uid": "mssql-demo"
+          },
+          "query": {
+            "kind": "mssql",
+            "spec": {
+              "rawSql": "SELECT region FROM sales.dim_region"
+            }
+          }
+        }
+      }
+    ],
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Raw orders",
+          "vizConfig": {
+            "kind": "timeseries",
+            "spec": {
+              "options": {}
+            }
+          },
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "refId": "A",
+                    "datasource": {
+                      "type": "mssql",
+                      "uid": "mssql-demo"
+                    },
+                    "query": {
+                      "kind": "mssql",
+                      "spec": {
+                        "rawSql": "SELECT created_at AS time, amount FROM sales.orders WHERE region IN ($region)"
+                      }
+                    }
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {
+                "maxDataPoints": 5000
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Hidden tab panel",
+          "vizConfig": {
+            "kind": "stat",
+            "spec": {}
+          },
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "refId": "A",
+                    "datasource": {
+                      "type": "mssql",
+                      "uid": "mssql-demo"
+                    },
+                    "query": {
+                      "kind": "mssql",
+                      "spec": {
+                        "rawSql": "SELECT SUM(amount) FROM sales.orders WHERE $__timeFilter(created_at)"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "LibraryPanel",
+        "spec": {
+          "id": 3,
+          "title": "Shared KPI",
+          "libraryPanel": {
+            "uid": "lib-1",
+            "name": "Shared KPI"
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "TabsLayout",
+      "spec": {
+        "tabs": [
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "Main",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 12,
+                        "height": 8,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-1"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 12,
+                        "y": 0,
+                        "width": 12,
+                        "height": 8,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-3"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "More",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 12,
+                        "height": 8,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-2"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

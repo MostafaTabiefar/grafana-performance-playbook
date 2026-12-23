@@ -1,0 +1,9 @@
+# HELP grafana_http_request_duration_seconds Histogram of latencies for HTTP requests.
+# TYPE grafana_http_request_duration_seconds histogram
+grafana_http_request_duration_seconds_bucket{handler="/api/ds/query",method="POST",status_code="200",le="1"} 90
+grafana_http_request_duration_seconds_sum{handler="/api/ds/query",method="POST",status_code="200"} 100
+grafana_http_request_duration_seconds_count{handler="/api/ds/query",method="POST",status_code="200"} 100
+grafana_http_request_duration_seconds_sum{handler="/api/dashboards/uid/:uid",method="GET",status_code="200"} 2
+grafana_http_request_duration_seconds_count{handler="/api/dashboards/uid/:uid",method="GET",status_code="200"} 20
+grafana_plugin_request_duration_seconds_sum{endpoint="queryData",plugin_id="mssql",status="ok",target="internal"} 80
+grafana_plugin_request_duration_seconds_count{endpoint="queryData",plugin_id="mssql",status="ok",target="internal"} 90

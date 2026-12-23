@@ -1,0 +1,9 @@
+# TYPE grafana_http_request_duration_seconds histogram
+grafana_http_request_duration_seconds_sum{handler="/api/ds/query",method="POST",status_code="200"} 400
+grafana_http_request_duration_seconds_count{handler="/api/ds/query",method="POST",status_code="200"} 200
+grafana_http_request_duration_seconds_sum{handler="/api/dashboards/uid/:uid",method="GET",status_code="200"} 3
+grafana_http_request_duration_seconds_count{handler="/api/dashboards/uid/:uid",method="GET",status_code="200"} 30
+grafana_plugin_request_duration_seconds_sum{endpoint="queryData",plugin_id="mssql",status="ok",target="internal"} 380
+grafana_plugin_request_duration_seconds_count{endpoint="queryData",plugin_id="mssql",status="ok",target="internal"} 190
+grafana_alerting_rule_evaluation_duration_seconds_sum{org="1"} 12
+grafana_alerting_rule_evaluation_duration_seconds_count{org="1"} 600

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grafana Performance Review"
+  short_description: "Lint, time and fix slow Grafana dashboards"
+  default_prompt: "Use $grafana-performance-review to lint this Grafana dashboard export, list the queries to time, and draft a change package for approval."

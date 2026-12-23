@@ -1,0 +1,100 @@
+{
+  "title": "Demo clean",
+  "uid": "demo-clean",
+  "refresh": "",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "region",
+        "type": "query",
+        "datasource": {
+          "type": "mssql",
+          "uid": "mssql-demo"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL",
+        "multi": true,
+        "query": "SELECT region FROM sales.dim_region"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Revenue",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mssql",
+        "uid": "mssql-demo"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mssql",
+            "uid": "mssql-demo"
+          },
+          "rawSql": "SELECT $__timeGroupAlias(created_at, $__interval), SUM(amount) AS revenue FROM sales.orders WHERE $__timeFilter(created_at) AND ('ALL' IN ($region) OR region IN ($region)) GROUP BY $__timeGroup(created_at, $__interval) ORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "interval": "1m"
+    },
+    {
+      "id": 2,
+      "title": "Top stores",
+      "type": "table",
+      "datasource": {
+        "type": "mssql",
+        "uid": "mssql-demo"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mssql",
+            "uid": "mssql-demo"
+          },
+          "rawSql": "SELECT TOP 20 store, SUM(amount) AS v FROM sales.orders WHERE $__timeFilter(created_at) GROUP BY store ORDER BY v DESC",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Total",
+      "type": "stat",
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ]
+    }
+  ]
+}

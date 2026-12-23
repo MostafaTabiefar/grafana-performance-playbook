@@ -1,0 +1,12 @@
+# Real dashboards, timings, metrics and logs describe a real system: never commit them
+work/
+out/
+outputs/
+reviews/
+backups/
+*.local.*
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
