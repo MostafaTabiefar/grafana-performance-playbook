@@ -51,5 +51,13 @@ python -I tests/test_tools.py
 ## Status
 The facts were checked on 2026-12-23 against the Grafana 13 docs, `conf/defaults.ini` on `main` and the plugin pages. Open questions are listed at the end of `docs/references.md`. Tested on synthetic fixtures only; the tools have not yet been run against a live Grafana.
 
+## Install the agent skill
+
+```bash
+npx skills add MostafaTabiefar/grafana-performance-playbook
+```
+
+This adds the skill to Claude Code, Codex, Cursor, Gemini CLI or another agent through the open [skills CLI](https://skills.sh). The skill uses this repository's tools and docs, so also clone the repository (`git clone https://github.com/MostafaTabiefar/grafana-performance-playbook`) and open your agent in that folder.
+
 ## License
 [MIT](LICENSE)
